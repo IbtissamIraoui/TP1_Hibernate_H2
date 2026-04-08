@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<persistence xmlns="https://jakarta.ee/xml/ns/persistence"
+             version="3.0">
+
+    <persistence-unit name="exemple" transaction-type="RESOURCE_LOCAL">
+        <description>Unité de persistance pour gérer les articles</description>
+
+        <!-- Classe entité à mapper -->
+        <class>entity.Article</class>
+
+        <properties>
+            <!-- Pilote JDBC MySQL -->
+            <property name="jakarta.persistence.jdbc.driver"
+                      value="com.mysql.cj.jdbc.Driver"/>
+
+            <!-- URL de connexion à la base de données 'magasin' -->
+            <property name="jakarta.persistence.jdbc.url"
+                      value="jdbc:mysql://localhost:3306/magasin?useSSL=false&amp;serverTimezone=UTC"/>
+
+            <!-- Identifiants de connexion (à adapter selon votre config) -->
+            <property name="jakarta.persistence.jdbc.user"     value="root"/>
+            <property name="jakarta.persistence.jdbc.password" value=""/>
+
+            <!-- Dialecte Hibernate pour MySQL -->
+            <property name="hibernate.dialect"
+                      value="org.hibernate.dialect.MySQLDialect"/>
+
+            <!-- Génération automatique du schéma (update = crée/met à jour les tables) -->
+            <property name="jakarta.persistence.schema-generation.database.action"
+                      value="update"/>
+
+            <!-- Afficher les requêtes SQL générées dans la console -->
+            <property name="hibernate.show_sql"  value="true"/>
+            <property name="hibernate.format_sql" value="true"/>
+        </properties>
+
+    </persistence-unit>
+
+</persistence>
